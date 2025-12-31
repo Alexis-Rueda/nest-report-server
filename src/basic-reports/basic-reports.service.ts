@@ -1,7 +1,7 @@
 import { Injectable, OnModuleInit } from '@nestjs/common';
 import { PrismaClient } from '@prisma/client';
 import { PrinterService } from 'src/printer/printer.service';
-import { getHelloWorldReport } from 'src/reports';
+import { getEmploymentLetterReport, getHelloWorldReport } from 'src/reports';
 
 
 @Injectable()
@@ -24,4 +24,12 @@ export class BasicReportsService extends PrismaClient implements OnModuleInit {
     const doc = this.printerService.createPdf(docDefinitions);
     return doc;
   }
+
+  employmentLetter() {
+    const docDefinitions = getEmploymentLetterReport();
+
+    const doc = this.printerService.createPdf(docDefinitions);
+    return doc;
+  }
+
 }
