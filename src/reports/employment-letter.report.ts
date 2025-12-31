@@ -1,4 +1,5 @@
 import type { StyleDictionary, TDocumentDefinitions } from 'pdfmake/interfaces';
+import { headerSection } from './sections/header.section';
 
 const styles: StyleDictionary = {
   header: {
@@ -28,6 +29,11 @@ export const getEmploymentLetterReport = (): TDocumentDefinitions => {
   const docDefinition: TDocumentDefinitions = {
     styles: styles,
     pageMargins: [40, 60, 40, 60],
+
+    header: headerSection({
+      showLogo: true,
+      showDate: true,
+    }),
 
     content: [
       {
