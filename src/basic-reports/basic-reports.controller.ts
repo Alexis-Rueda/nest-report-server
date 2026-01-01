@@ -39,4 +39,18 @@ export class BasicReportsController {
     pdfDoc.pipe(response);
     pdfDoc.end();
   }
+
+  @Get('employment-letter-signature/:employeeId')
+  async employmentLetterSignatureById(
+    @Res() response: Response,
+    @Param('employeeId') employeeId: string,
+  ) {
+    const pdfDoc =
+      await this.basicReportsService.employmentLetterSignatureById(+employeeId);
+
+    response.setHeader('Content-Type', 'application/pdf');
+    pdfDoc.info.Title = 'Employment-Letter';
+    pdfDoc.pipe(response);
+    pdfDoc.end();
+  }
 }
