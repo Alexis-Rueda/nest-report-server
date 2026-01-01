@@ -1,4 +1,4 @@
-import { Content } from 'pdfmake/interfaces';
+import { Column, Content } from 'pdfmake/interfaces';
 import { DateFormatter } from 'src/helpers';
 
 const logo: Content = {
@@ -7,6 +7,13 @@ const logo: Content = {
   height: 100,
   alignment: 'center',
   margin: [0, 0, 0, 20],
+};
+
+const currentDate: Column = {
+  text: DateFormatter.getDDMMMMYYYY(new Date()),
+  alignment: 'right',
+  margin: [20, 30],
+  width: 150,
 };
 
 interface HeaderOptions {
@@ -20,20 +27,38 @@ export const headerSection = (options: HeaderOptions): Content => {
   const { title, subTitle, showLogo = true, showDate = true } = options;
 
   const headerLogo: Content = showLogo ? logo : '';
-  const headerDate: Content = showDate
+  const headerDate: Content = showDate ? currentDate : '';
+
+  const headerSubTitle: Content = subTitle
     ? {
-        text: DateFormatter.getDDMMMMYYYY(new Date()),
-        alignment: 'right',
-        margin: [20, 20],
+        text: subTitle,
+        alignment: 'center',
+        margin: [0, 2, 0, 0],
+        style: {
+          fontSize: 16,
+          bold: true,
+        },
       }
     : '';
 
   const headerTitle: Content = title
     ? {
-        text: title,
-        style: {
-          bold: true,
-        },
+        stack: [
+          {
+            text: title,
+            alignment: 'center',
+            margin: [0, 15, 0, 0],
+            style: {
+              bold: true,
+              fontSize: 22,
+            },
+          },
+          headerSubTitle,
+        ],
+        // text: title,
+        // style: {
+        //   bold: true,
+        // },
       }
     : '';
 
