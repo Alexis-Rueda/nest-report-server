@@ -4,6 +4,7 @@ import { getBarsChart } from './charts/bars.chart';
 import { footerSection } from './sections/footer.section';
 import { getDonutChart } from './charts/donut.chart';
 import { getLineChart } from './charts/line.chart';
+import { getPolarChart } from './charts/polar-area.chart';
 
 interface TopCountry {
   country: string;
@@ -19,7 +20,7 @@ interface ReportOptions {
 export const getStatisticsReport = async (
   options: ReportOptions,
 ): Promise<TDocumentDefinitions> => {
-  const [donutChart, lineChart, barChart1, barChart2] = await Promise.all([
+  const [donutChart, lineChart, barChart1, polarChart] = await Promise.all([
     getDonutChart({
       entries: options.topCountries.map((c) => ({
         label: c.country,
@@ -29,7 +30,7 @@ export const getStatisticsReport = async (
     }),
     getLineChart(),
     getBarsChart(),
-    getBarsChart(),
+    getPolarChart(),
   ]);
 
   const docDefinition: TDocumentDefinitions = {
@@ -82,7 +83,7 @@ export const getStatisticsReport = async (
             width: 250,
           },
           {
-            image: barChart2,
+            image: polarChart,
             width: 250,
           },
         ],
