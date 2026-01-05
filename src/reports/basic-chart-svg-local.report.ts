@@ -2,7 +2,9 @@ import { TDocumentDefinitions } from "pdfmake/interfaces";
 
 import { ChartJSNodeCanvas } from 'chartjs-node-canvas';
 
-import { ChartConfiguration, ChartType } from 'chart.js';
+import { ChartConfiguration } from 'chart.js';
+
+import * as Utils from '../helpers';
 
 import fs from 'fs';
 
@@ -58,10 +60,66 @@ const generateChartImage = async (): Promise<string> => {
 
 }
 
+const generateDonut = async (): Promise<string> => {
+
+    const DATA_COUNT = 5;
+    const NUMBER_CFG = { count: DATA_COUNT, min: 0, max: 100 };
+
+    const configuration: ChartConfiguration<'doughnut'> = {
+
+        type: 'doughnut',
+        data: {
+
+            labels: ['Red', 'Orange', 'Yellow', 'Green', 'Blue'],
+
+            datasets: [{
+
+                label: 'Dataset 1',
+
+                data: Utils.numbers(NUMBER_CFG) as number[],
+
+                backgroundColor: Object.values(Utils.CHART_COLORS),
+
+                borderColor: Object.values(Utils.CHART_COLORS),
+
+                borderWidth: 1,
+
+            }],
+            
+        },
+
+        options: {
+            
+
+            scales: {
+
+                y: {
+
+                    beginAtZero: true,
+
+                },
+
+            },
+
+        },
+
+    };
+
+    const chartJSNodeCanvas = new ChartJSNodeCanvas({ width: 450, height: 300 });
+
+    const imageBuffer = await chartJSNodeCanvas.renderToBuffer(configuration);
+
+    return imageBuffer.toString('base64');
+
+}
 
 export const getSvgReportLocal = async (): Promise<TDocumentDefinitions> => {
 
-    const chart = await generateChartImage();
+    const [chart, chartDonut] = await Promise.all([
+      generateChartImage(),
+      generateDonut(),
+    ]);
+
 
     return {
 
@@ -72,6 +130,12 @@ export const getSvgReportLocal = async (): Promise<TDocumentDefinitions> => {
             {
 
                 image: 'data:image/png;base64,' + chart
+
+            },
+
+            {
+
+                image: 'data:image/png;base64,' + chartDonut
 
             },
 

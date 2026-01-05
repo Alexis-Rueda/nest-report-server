@@ -1,5 +1,5 @@
 import axios from 'axios';
-// import colorLib from '@kurkle/color';
+import colorLib from '@kurkle/color';
 
 interface ChartOptions {
   height?: number;
@@ -23,6 +23,7 @@ export const chartJsToImage = async (
 
   return `data:image/png;base64,${Buffer.from(response.data).toString('base64')}`;
 };
+
 
 let _seed = Date.now();
 
@@ -57,10 +58,10 @@ export const NAMED_COLORS = {
   grey: 'rgb(201, 203, 207)',
 };
 
-// export function transparentize(value: string, opacity: number) {
-//   const alpha = opacity === undefined ? 0.5 : 1 - opacity;
-//   return colorLib(value).alpha(alpha).rgbString();
-// }
+export function transparentize(value: string, opacity: number) {
+  const alpha = opacity === undefined ? 0.5 : 1 - opacity;
+  return colorLib(value).alpha(alpha).rgbString();
+}
 
 export interface NumbersConfig {
   min?: number;
@@ -71,29 +72,29 @@ export interface NumbersConfig {
   continuity?: number;
 }
 
-// export function numbers(config: NumbersConfig = {}) {
-//   const cfg = config || {};
-//   const min = cfg.min ?? 0;
-//   const max = cfg.max ?? 100;
-//   const from = cfg.from ?? [];
-//   const count = cfg.count ?? 8;
-//   const decimals = cfg.decimals ?? 8;
-//   const continuity = cfg.continuity ?? 1;
-//   const dfactor = Math.pow(10, decimals) || 0;
-//   const data = [];
-//   let i: number, value: number;
+export function numbers(config: NumbersConfig = {}) {
+  const cfg = config || {};
+  const min = cfg.min ?? 0;
+  const max = cfg.max ?? 100;
+  const from = cfg.from ?? [];
+  const count = cfg.count ?? 8;
+  const decimals = cfg.decimals ?? 8;
+  const continuity = cfg.continuity ?? 1;
+  const dfactor = Math.pow(10, decimals) || 0;
+  const data: (number | null)[] = [];
+  let i: number, value: number;
 
-//   for (i = 0; i < count; ++i) {
-//     value = (from[i] || 0) + rand(min, max);
-//     if (rand() <= continuity) {
-//       data.push(Math.round(dfactor * value) / dfactor);
-//     } else {
-//       data.push(null);
-//     }
-//   }
+  for (i = 0; i < count; ++i) {
+    value = (from[i] || 0) + rand(min, max);
+    if (rand() <= continuity) {
+      data.push(Math.round(dfactor * value) / dfactor);
+    } else {
+      data.push(null);
+    }
+  }
 
-//   return data;
-// }
+  return data;
+}
 
 const MONTHS = [
   'Enero',
@@ -119,13 +120,13 @@ export function months(config: MonthsConfig = {}) {
   const cfg = config ?? {};
   const count = cfg.count ?? 12;
   const section = cfg.section;
-  const values = [];
+  const values: string[] = [];
   let i: number, value: string;
 
-//   for (i = 0; i < count; ++i) {
-//     value = MONTHS[Math.ceil(i) % 12];
-//     values.push(value.substring(0, section));
-//   }
+  for (i = 0; i < count; ++i) {
+    value = MONTHS[Math.ceil(i) % 12];
+    values.push(value.substring(0, section));
+  }
 
   return values;
 }

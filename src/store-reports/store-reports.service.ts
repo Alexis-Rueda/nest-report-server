@@ -5,7 +5,7 @@ import {
   getBasicChartSvgReport,
   getSvgReportLocal,
   getSvgReportLocal2,
-  // getStatisticsReport,
+  getStatisticsReport,
   orderByIdReport,
 } from 'src/reports';
 
@@ -72,29 +72,29 @@ export class StoreReportsService extends PrismaClient implements OnModuleInit {
     return doc;
   }
 
-  // async getStatistics() {
-  //   const topCountries = await this.customers.groupBy({
-  //     by: ['country'],
-  //     _count: true,
-  //     orderBy: {
-  //       _count: {
-  //         country: 'desc',
-  //       },
-  //     },
-  //     take: 10,
-  //   });
+  async getStatistics() {
+    const topCountries = await this.customers.groupBy({
+      by: ['country'],
+      _count: true,
+      orderBy: {
+        _count: {
+          country: 'desc',
+        },
+      },
+      take: 10,
+    });
 
-  //   const topCountryData = topCountries.map(({ country, _count }) => ({
-  //     country: country,
-  //     customers: _count,
-  //   }));
+    const topCountryData = topCountries.map(({ country, _count }) => ({
+      country: country,
+      customers: _count,
+    }));
 
-  //   const docDefinition = await getStatisticsReport({
-  //     topCountries: topCountryData,
-  //   });
+    const docDefinition = await getStatisticsReport({
+      topCountries: topCountryData as any,
+    });
 
-  //   const doc = this.printerService.createPdf(docDefinition);
+    const doc = this.printerService.createPdf(docDefinition);
 
-  //   return doc;
-  // }
+    return doc;
+  }
 }
