@@ -3,6 +3,8 @@ import { PrismaClient } from '@prisma/client';
 import { PrinterService } from 'src/printer/printer.service';
 import {
   getBasicChartSvgReport,
+  getSvgReportLocal,
+  getSvgReportLocal2,
   // getStatisticsReport,
   orderByIdReport,
 } from 'src/reports';
@@ -48,6 +50,22 @@ export class StoreReportsService extends PrismaClient implements OnModuleInit {
 
   async getSvgChart() {
     const docDefinition = await getBasicChartSvgReport();
+
+    const doc = this.printerService.createPdf(docDefinition);
+
+    return doc;
+  }
+
+  async getSvgChartLocal() {
+    const docDefinition = await getSvgReportLocal();
+
+    const doc = this.printerService.createPdf(docDefinition);
+
+    return doc;
+  }
+
+  async getSvgChartLocal2() {
+    const docDefinition = await getSvgReportLocal2();
 
     const doc = this.printerService.createPdf(docDefinition);
 

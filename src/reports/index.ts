@@ -1,3 +1,5 @@
+export * from './basic-chart-svg-local.report';
+export * from './basic-chart-svg-local2.report';
 export * from './basic-chart-svg.report';
 export * from './countries.report';
 export * from './employment-letter-by-id.report';

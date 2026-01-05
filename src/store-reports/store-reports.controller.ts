@@ -29,6 +29,26 @@ export class StoreReportsController {
     pdfDoc.end();
   }
 
+  @Get('svgs-charts-local')
+  async getSvgChartLocal(@Res() response: Response) {
+    const pdfDoc = await this.storeReportsService.getSvgChartLocal();
+
+    response.setHeader('Content-Type', 'application/pdf');
+    pdfDoc.info.Title = 'Svg-Chart-Report';
+    pdfDoc.pipe(response);
+    pdfDoc.end();
+  }
+
+  @Get('svgs-charts-local2')
+  async getSvgChartLocal2(@Res() response: Response) {
+    const pdfDoc = await this.storeReportsService.getSvgChartLocal2();
+
+    response.setHeader('Content-Type', 'application/pdf');
+    pdfDoc.info.Title = 'Svg-Chart-Report';
+    pdfDoc.pipe(response);
+    pdfDoc.end();
+  }
+
   // @Get('statistics')
   // async statistics(@Res() response: Response) {
   //   const pdfDoc = await this.storeReportsService.getStatistics();
